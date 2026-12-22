@@ -151,3 +151,14 @@ kept out of this public repo on purpose. If cloned at
 available follow-up steps (e.g. rotating a Claude Code API key). On a brand
 new machine, `install.sh` prints the clone command to run once your new SSH
 key has been added to GitHub.
+
+## Adding packages
+
+Create a directory named for the application and mirror its path under your home
+inside it. For Herdr, use `herdr/.config/herdr/config.toml`, which links to
+`~/.config/herdr/config.toml`. Run `./stow.sh herdr` to back up the existing file
+and link the package. The helper discovers packages containing dotfiles
+automatically, so new packages also participate in the default install.
+
+This checkout lives at `~/dotfiles`. Use `--target="$HOME"` with direct Stow
+commands so the destination is explicit regardless of where the repo is cloned.

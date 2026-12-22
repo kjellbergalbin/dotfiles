@@ -2,7 +2,21 @@
 # Link selected packages, keeping a timestamped backup of conflicting files.
 set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(fish bash git nvim wezterm)
+# A package contains home-relative dotfiles (for example .bashrc or .config/).
+PACKAGES=()
+for directory in "$DOTFILES_DIR"/*/; do
+    [[ -d "$directory" ]] || continue
+    for entry in "$directory".[!.]* "$directory"..?*; do
+        [[ -e "$entry" || -L "$entry" ]] || continue
+        [[ "${entry##*/}" == .gitignore ]] && continue
+        PACKAGES+=("$(basename "$directory")")
+        break
+    done
+done
+if [[ ${#PACKAGES[@]} -eq 0 ]]; then
+    echo "No Stow packages found in $DOTFILES_DIR" >&2
+    exit 1
+fi
 SIMULATE=false
 if [[ "${1:-}" == "--dry-run" ]]; then
     SIMULATE=true
@@ -12,10 +26,14 @@ if [[ $# -eq 0 ]]; then
     set -- "${PACKAGES[@]}"
 fi
 for package in "$@"; do
-    case "$package" in
-        fish|bash|git|nvim|wezterm) ;;
-        *) echo "Unknown package: $package" >&2; exit 1 ;;
-    esac
+    found=false
+    for available in "${PACKAGES[@]}"; do
+        [[ "$package" == "$available" ]] && found=true
+    done
+    if ! $found; then
+        echo "Unknown package: $package (available: ${PACKAGES[*]})" >&2
+        exit 1
+    fi
 done
 if ! command -v stow >/dev/null; then
     echo "Install GNU Stow first: sudo apt-get install stow (Linux) or brew install stow (macOS)." >&2

@@ -1,0 +1,29 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+f"
+
+[theme]
+name = "terminal"
+
+# Iceberg colors with clearer separation between UI surfaces.
+[theme.custom]
+panel_bg = "#161821"
+sidebar_bg = "#10121c"
+active_row_bg = "#293650"
+selection_bg = "#3d527b"
+surface_dim = "#171b29"
+surface0 = "#202435"
+surface1 = "#2c334a"
+overlay0 = "#66718c"
+overlay1 = "#93a2bf"
+text = "#d2d4de"
+subtext0 = "#9da8c2"
+accent = "#89c8d1"
+blue = "#84a0c6"
+teal = "#89b8c2"
+mauve = "#a093c7"
+green = "#b4be82"
+yellow = "#e2a478"
+peach = "#e2a478"
+red = "#e27878"
