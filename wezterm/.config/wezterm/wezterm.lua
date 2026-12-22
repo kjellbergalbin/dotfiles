@@ -1,12 +1,23 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
+local triple = wezterm.target_triple
+local is_mac = triple:find("darwin") ~= nil
+local is_linux = triple:find("linux") ~= nil
+local is_windows = triple:find("windows") ~= nil
+
 -- Use the installed fonts.
 config.font = wezterm.font_with_fallback({
     { family = "JetBrainsMono Nerd Font Mono", weight = "Regular" },
     "Noto Color Emoji",
 })
-config.font_size = 10
+
+if is_mac then
+	config.font_size = 14
+else
+	config.font_size = 10
+end
+
 config.line_height = 1.0
 config.harfbuzz_features = { "calt=0", "clig=0", "liga=0" }
 config.freetype_load_target = "Normal"
