@@ -1,8 +1,7 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
--- Use the installed Linux shell and fonts.
-config.default_prog = { "/usr/bin/fish" }
+-- Use the installed fonts.
 config.font = wezterm.font_with_fallback({
     { family = "JetBrainsMono Nerd Font Mono", weight = "Regular" },
     "Noto Color Emoji",
