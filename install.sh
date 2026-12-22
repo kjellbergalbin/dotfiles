@@ -33,6 +33,7 @@ step() { echo "==> $*"; }
 info() { echo "    $*"; }
 
 source "$DOTFILES_DIR/modules/apt.sh"
+source "$DOTFILES_DIR/modules/stow.sh"
 source "$DOTFILES_DIR/modules/fish.sh"
 source "$DOTFILES_DIR/modules/git.sh"
 source "$DOTFILES_DIR/modules/ssh.sh"
@@ -64,6 +65,7 @@ main() {
     if [[ "$OS" == "Linux" ]] && ! $NO_SUDO; then
         install_base_packages
     fi
+    install_stow
     install_fish
     set_default_shell
     install_starship

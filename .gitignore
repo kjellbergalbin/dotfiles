@@ -1,0 +1,14 @@
+# Local overrides, credentials, and runtime state
+.DS_Store
+*.swp
+*~
+.env
+.env.*
+*.local
+*.local.*
+*.pem
+*.key
+**/.ssh/
+**/.aws/
+**/.gnupg/
+**/fish_variables

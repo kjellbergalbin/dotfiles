@@ -11,3 +11,9 @@ if test -d /opt/homebrew/share/fish/completions
 end
 
 starship init fish | source
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"
+
+# opencode
+fish_add_path /home/albin/.opencode/bin

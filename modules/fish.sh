@@ -61,19 +61,6 @@ set_default_shell() {
 }
 
 sync_fish_config() {
-    step "Syncing fish config..."
-    local fish_dir="$HOME/.config/fish"
-    mkdir -p "$fish_dir/conf.d" "$fish_dir/functions"
-
-    ln -sf "$DOTFILES_DIR/fish/config.fish" "$fish_dir/config.fish"
-
-    for f in "$DOTFILES_DIR/fish/conf.d/"*.fish; do
-        [[ -e "$f" ]] || continue
-        ln -sf "$f" "$fish_dir/conf.d/$(basename "$f")"
-    done
-
-    for f in "$DOTFILES_DIR/fish/functions/"*.fish; do
-        [[ -e "$f" ]] || continue
-        ln -sf "$f" "$fish_dir/functions/$(basename "$f")"
-    done
+    step "Syncing fish config with GNU Stow..."
+    "$DOTFILES_DIR/stow.sh" fish
 }

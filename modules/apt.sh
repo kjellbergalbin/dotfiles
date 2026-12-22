@@ -22,5 +22,5 @@ install_homebrew() {
 install_base_packages() {
     step "Installing base packages..."
     sudo apt-get update -q
-    sudo apt-get install -y build-essential git curl wget unzip gnupg jq
+    sudo apt-get install -y build-essential git curl wget unzip gnupg jq stow
 }
