@@ -72,7 +72,11 @@ main() {
     if ! $SERVER_MODE; then
         install_font
     fi
-    sync_fish_config
+    if $FISH_ONLY; then
+        sync_fish_config
+    else
+        sync_dotfiles
+    fi
     if ! $FISH_ONLY; then
         setup_ssh
         [[ "$IS_WSL" == true ]] && setup_git_credentials

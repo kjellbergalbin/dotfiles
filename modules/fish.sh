@@ -61,6 +61,5 @@ set_default_shell() {
 }
 
 sync_fish_config() {
-    step "Syncing fish config with GNU Stow..."
-    "$DOTFILES_DIR/stow.sh" fish
+    sync_dotfiles fish
 }

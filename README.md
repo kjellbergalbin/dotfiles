@@ -91,7 +91,7 @@ nvim/.config/nvim/       Neovim config and plugin lock file
 wezterm/.config/wezterm/  WezTerm config
 modules/                 Dependency and machine setup functions
 bootstrap.sh             Clone/update this repository and run install.sh
-install.sh               Install tools and link the Fish package
+install.sh               Install tools and link all packages (--fish-only for Fish)
 stow.sh                  Link selected packages, backing up conflicts first
 ```
 
@@ -131,8 +131,10 @@ git push
 To restore a backup, first remove the corresponding Stow links using `--delete`,
 then move backed-up files to their original paths under your home directory.
 
-`install.sh` retains its existing machine setup behavior and only links Fish;
-run `./stow.sh` separately to opt into the other packages. Fish's generated
+`install.sh` installs its existing tools and links all five packages: Fish, Bash,
+Git, Neovim, and WezTerm. Use `--fish-only` to link just Fish, or `./stow.sh`
+to link selected packages without running machine setup. Neovim and WezTerm
+must be installed separately. Fish's generated
 `fish_variables`, installed plugin code, histories, credentials, SSH keys, and
 application caches stay outside Git. The Fish plugin list is saved; install
 [Fisher](https://github.com/jorgebucaran/fisher) and run `fisher update` in Fish
